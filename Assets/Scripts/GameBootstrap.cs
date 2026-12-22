@@ -66,7 +66,7 @@ namespace SlotMachine
         {
             if (Camera.allCamerasCount > 0) return;
 
-            var go = new GameObject("Main Camera", typeof(Camera));
+            var go = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener));
             go.tag = "MainCamera";
             var camera = go.GetComponent<Camera>();
             camera.clearFlags = CameraClearFlags.SolidColor;

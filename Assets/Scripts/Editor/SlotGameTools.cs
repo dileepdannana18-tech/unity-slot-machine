@@ -78,9 +78,6 @@ namespace SlotMachine.EditorTools
 
             PlayerSettings.runInBackground = true;
             PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
-            PlayerSettings.WebGL.linkerTarget = WebGLLinkerTarget.Wasm;
-            PlayerSettings.WebGL.memorySize = 256;
-            PlayerSettings.WebGL.dataCaching = true;
         }
 
         /// <summary>
