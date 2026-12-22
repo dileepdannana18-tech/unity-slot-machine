@@ -57,6 +57,13 @@ namespace SlotMachine.Presentation
             var body = UIFactory.CreateImage("CabinetBody", _root, library.Load("Art/cabinet"));
             PlaceInArtSpace(body.rectTransform, 0f, 0f, 690f, 624f);
 
+            // The art leaves the bottom panel of the cabinet blank, so the paytable goes
+            // there, where a player actually looks for it.
+            var payInfo = UIFactory.CreateText("PayInfo", _root,
+                "7  x60      BELL  x25      CHERRY  x10      BAR  x6\n3 BELLS = 3 FREE SPINS",
+                UITheme.FontSmall - 4, UITheme.TextGold, TextAnchor.MiddleCenter);
+            PlaceInArtSpace(payInfo.rectTransform, 150f, 546f, 510f, 70f);
+
             _leverUp = UIFactory.CreateImage("LeverUp", _root, library.Load("Art/lever_up"));
             PlaceInArtSpace(_leverUp.rectTransform, 0f, 0f, UITheme.CabinetArtWidth, UITheme.CabinetArtHeight);
 

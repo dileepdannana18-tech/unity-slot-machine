@@ -85,6 +85,8 @@ plain static server without custom headers.
 - **Reel feel.** Each reel spins four full turns on a speed curve that ramps up, coasts and
   decelerates, then settles with a damped wobble. Reels stop one after another rather than
   together, and each stop plays a click.
+- **Paytable on the cabinet.** The blank bottom panel of the supplied cabinet carries the
+  payout line and the free-spin rule, so the player never has to guess what pays.
 - **Win presentation.** Winning symbols on the payline are tinted and pulse, the win amount
   counts into the readout and a popup shows the symbol and multiplier.
 - **Synthesised audio.** The asset pack had no sound, so the six effects (lever, reel loop,
