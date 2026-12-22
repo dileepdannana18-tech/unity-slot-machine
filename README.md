@@ -47,7 +47,9 @@ Carlo against the real game model.
 
 ### In the Unity editor
 
-1. Add this folder to Unity Hub (Unity 2022.3 LTS or newer) and open it.
+1. Add this folder to Unity Hub and open it. It targets Unity 6 LTS (6000.0.64f1);
+   any newer 6.x opens it with an upgrade prompt, and 2022.3 LTS works too (accept the
+   package version prompt).
 2. Open `Assets/Scenes/SlotMachine.unity`.
 3. Press Play.
 
