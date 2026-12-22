@@ -46,6 +46,9 @@ namespace SlotMachine.Presentation
             _scale = UITheme.CabinetScale;
 
             _root = UIFactory.CreateRect("Cabinet", parent);
+            _root.anchorMin = new Vector2(0.5f, 0.5f);
+            _root.anchorMax = new Vector2(0.5f, 0.5f);
+            _root.pivot = new Vector2(0.5f, 0.5f);
             UIFactory.SetSize(_root, UITheme.CabinetArtWidth * _scale, UITheme.CabinetArtHeight * _scale);
 
             // Cabinet body. The supplied art bakes the lever into the same image, so the
