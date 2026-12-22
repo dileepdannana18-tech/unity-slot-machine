@@ -14,7 +14,7 @@ namespace SlotMachine.EditorTools
         private const string ScenePath = "Assets/Scenes/SlotMachine.unity";
         private const string OutputDirectory = "Build/WebGL";
 
-        [MenuItem("Slot Machine/Build WebGL", priority = 1)]
+        [MenuItem("Slot Machine/Build WebGL", false, 1)]
         public static void BuildWebGLFromMenu()
         {
             bool ok = BuildWebGL();
@@ -53,7 +53,7 @@ namespace SlotMachine.EditorTools
             return summary.result == BuildResult.Succeeded;
         }
 
-        [MenuItem("Slot Machine/Print Paytable and RTP", priority = 20)]
+        [MenuItem("Slot Machine/Print Paytable and RTP", false, 20)]
         public static void PrintPaytable()
         {
             Debug.Log(PaytableReport());

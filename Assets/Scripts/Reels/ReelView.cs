@@ -40,8 +40,7 @@ namespace SlotMachine.Reels
             _stripHeight = _cellHeight * _stripLength;
 
             // Clip whatever the column shows to the window opening.
-            var mask = window.gameObject.AddComponent<RectMask2D>();
-            mask.padding = Vector4.zero;
+            window.gameObject.AddComponent<RectMask2D>();
 
             _content = UIFactory.CreateRect("StripContent", window);
             _content.anchorMin = new Vector2(0.5f, 1f);
@@ -167,7 +166,7 @@ namespace SlotMachine.Reels
 
         private void ApplyOffset()
         {
-            if (_content == null) return;
+            if (_content == null || _window == null) return;
             _content.anchoredPosition = new Vector2(0f, -Normalise(_offset));
         }
     }
