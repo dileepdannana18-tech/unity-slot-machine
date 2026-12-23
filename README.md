@@ -43,7 +43,7 @@ about **93.1%**. Both numbers are reproducible: the editor menu
 `Slot Machine > Print Paytable and RTP` prints the table and runs a 200,000-spin Monte
 Carlo against the real game model.
 
-## Running the game
+## Instructions to Run the WebGL Build
 
 ### In the Unity editor
 
@@ -93,7 +93,7 @@ plain static server without custom headers.
   reel stop, win, jackpot, click) are generated WAV files committed under
   `Assets/Resources/Sounds`.
 
-## Approach
+## Thought Process and Approach
 
 **Rules first, presentation second.** Everything that decides an outcome lives in
 `Assets/Scripts/Core` and has no reference to UnityEngine: the paytable, the reel strips,
@@ -141,14 +141,16 @@ Assets/
     Sounds/                     Generated WAV effects
     Fonts/                      DejaVu Sans Bold (see Docs/FONT-LICENSE.txt)
   Prefabs/ Animations/ UI/      See the README in each folder
+  Sounds/                       See the README: audio is loaded from Resources/Sounds
 Build/WebGL/                    WebGL build output
 Docs/                           Notes and font licence
 ```
 
 ## Notes and Limitations
 
-- The WebGL build has to be produced by the Unity editor, which is why the build script and
-  menu item are included. A build is not reproducible without an activated editor.
+- The committed build in `Build/WebGL` was produced by the Unity editor (Unity 6 LTS with
+  WebGL Build Support). The build script and menu item are included so it can be rebuilt, but
+  a build is not reproducible without an activated editor.
 - The provided art had no sound effects, so the audio is synthesised rather than sourced.
 - The UI is built in code instead of prefabs and scenes, which keeps the layout in one
   reviewable file (`SlotMachineScreen`, `CabinetView`, `HudView`) and avoids merge conflicts
