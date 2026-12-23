@@ -12,7 +12,24 @@ namespace SlotMachine.EditorTools
     public static class SlotGameTools
     {
         private const string ScenePath = "Assets/Scenes/SlotMachine.unity";
-        private const string OutputDirectory = "Build/WebGL";
+        private const string OutputFolder = "Build/WebGL";
+
+        /// <summary>
+        /// Folder above Assets/. A relative build path resolves against whatever working
+        /// directory the editor was started with, which is how a "successful" build can
+        /// land somewhere other than the project. Everything is absolute from here.
+        /// </summary>
+        private static string ProjectRoot
+        {
+            get
+            {
+                var parent = Directory.GetParent(Application.dataPath);
+                return parent != null ? parent.FullName : Directory.GetCurrentDirectory();
+            }
+        }
+
+        private static string OutputDirectory =>
+            Path.Combine(ProjectRoot, OutputFolder.Replace('/', Path.DirectorySeparatorChar));
 
         [MenuItem("Slot Machine/Build WebGL", false, 1)]
         public static void BuildWebGLFromMenu()
@@ -43,14 +60,24 @@ namespace SlotMachine.EditorTools
                 options = BuildOptions.None
             };
 
+            Debug.Log($"[SlotMachine] Building WebGL to {OutputDirectory}");
+
             BuildReport report = BuildPipeline.BuildPlayer(options);
             BuildSummary summary = report.summary;
 
             Debug.Log($"[SlotMachine] WebGL build {summary.result}: " +
                       $"{summary.totalSize / (1024 * 1024)} MB in {summary.totalTime}, " +
-                      $"{summary.totalErrors} errors.");
+                      $"{summary.totalErrors} errors, output {summary.outputPath}");
 
-            return summary.result == BuildResult.Succeeded;
+            if (summary.result != BuildResult.Succeeded) return false;
+
+            // A build that reports success but leaves no index.html is a silent failure,
+            // so check the artefact rather than trusting the result alone.
+            string indexPath = Path.Combine(OutputDirectory, "index.html");
+            if (File.Exists(indexPath)) return true;
+
+            Debug.LogError($"[SlotMachine] Build reported success but {indexPath} does not exist.");
+            return false;
         }
 
         [MenuItem("Slot Machine/Print Paytable and RTP", false, 20)]
@@ -86,9 +113,11 @@ namespace SlotMachine.EditorTools
         /// </summary>
         private static void EnsureScene()
         {
-            if (File.Exists(ScenePath)) return;
+            string absoluteScenePath = Path.Combine(ProjectRoot,
+                ScenePath.Replace('/', Path.DirectorySeparatorChar));
+            if (File.Exists(absoluteScenePath)) return;
 
-            Directory.CreateDirectory(Path.GetDirectoryName(ScenePath) ?? "Assets/Scenes");
+            Directory.CreateDirectory(Path.GetDirectoryName(absoluteScenePath) ?? ProjectRoot);
             var scene = UnityEditor.SceneManagement.EditorSceneManager.NewScene(
                 UnityEditor.SceneManagement.NewSceneSetup.DefaultGameObjects,
                 UnityEditor.SceneManagement.NewSceneMode.Additive);

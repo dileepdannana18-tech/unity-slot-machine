@@ -56,8 +56,11 @@ namespace SlotMachine.Presentation
         public static Button CreateSpriteButton(string name, Transform parent, SpriteLibrary library,
             string sheetResourcePath, int frameCount, System.Action onClick)
         {
-            Sprite Frame(int index) => library.LoadFrame(sheetResourcePath,
-                Mathf.Clamp(index, 0, frameCount - 1), 0, 1, frameCount);
+            // The button sheets stack their states vertically: one column, frameCount rows.
+            // The frame index is the row, not the column - passing it as the column put the
+            // rect past the right edge of a 256-wide texture.
+            Sprite Frame(int index) => library.LoadFrame(sheetResourcePath, 0,
+                Mathf.Clamp(index, 0, frameCount - 1), 1, frameCount);
 
             var normal = Frame(0);
             var rect = CreateRect(name, parent);
